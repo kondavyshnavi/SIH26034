@@ -84,6 +84,7 @@ def clean_old_history():
 
     connection.commit()
     connection.close()
+init_database()
 
 
 def get_history():
