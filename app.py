@@ -33,8 +33,7 @@ os.makedirs(REPORT_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+    "/usr/bin/tesseract")
 
 
 # =========================================================
@@ -66,6 +65,7 @@ def init_database():
 
     connection.commit()
     connection.close()
+init_database()
 
 
 def clean_old_history():
