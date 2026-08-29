@@ -7,6 +7,7 @@ import sqlite3
 import os
 import cv2
 import numpy as np
+import os
 from werkzeug.utils import secure_filename
 
 from reportlab.lib import colors
@@ -25,7 +26,8 @@ app = Flask(__name__)
 
 UPLOAD_FOLDER = "uploads"
 REPORT_FOLDER = "reports"
-DATABASE = "history.db"
+
+DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "history.db")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(REPORT_FOLDER, exist_ok=True)
