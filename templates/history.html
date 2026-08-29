@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2-Day Scan History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #eef2ff,
+                #fdf2f8,
+                #ecfeff
+            );
+            color: #1f2937;
+        }
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #4f46e5,
+                #7c3aed,
+                #db2777
+            );
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .back {
+            text-decoration: none;
+            background: #4f46e5;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 7px 22px rgba(0,0,0,.08);
+        }
+
+        .filename {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #6b7280;
+            margin-bottom: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .item {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 10px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7c3aed;
+        }
+
+        .pass {
+            color: #16a34a;
+        }
+
+        .verify {
+            color: #d97706;
+        }
+
+        .fail {
+            color: #dc2626;
+        }
+
+        .empty {
+            background: white;
+            border-radius: 18px;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 7px 22px rgba(0,0,0,.08);
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 25px;
+            background: #111827;
+            color: white;
+            text-align: center;
+        }
+
+        @media(max-width:650px) {
+
+            .top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>🗂️ 2-Day Scan History</h1>
+
+    <p>
+        Recent food package compliance scans
+    </p>
+
+</div>
+
+
+<div class="container">
+
+    <div class="top">
+
+        <h2>Recent Scans</h2>
+
+        <a href="/" class="back">
+            ← Back to Scanner
+        </a>
+
+    </div>
+
+
+    {% if history %}
+
+        {% for item in history %}
+
+        <div class="card">
+
+            <div class="filename">
+                📷 {{ item["filename"] }}
+            </div>
+
+            <div class="date">
+                🕒 {{ item["upload_time"] }}
+            </div>
+
+
+            <div class="grid">
+
+                <div class="item">
+
+                    <div class="label">
+                        Compliance
+                    </div>
+
+                    <div class="score">
+                        {{ item["percentage"] }}%
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Status
+                    </div>
+
+                    <div class="value">
+                        {{ item["status"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        MRP
+                    </div>
+
+                    <div class="value">
+                        {{ item["mrp"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Net Quantity
+                    </div>
+
+                    <div class="value">
+                        {{ item["quantity"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        FSSAI
+                    </div>
+
+                    <div class="value">
+                        {{ item["fssai"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Ingredients
+                    </div>
+
+                    <div class="value">
+                        {{ item["ingredients"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Manufacturer
+                    </div>
+
+                    <div class="value">
+                        {{ item["manufacturer"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Nutrition
+                    </div>
+
+                    <div class="value">
+                        {{ item["nutrition"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Expiry
+                    </div>
+
+                    <div class="value">
+                        {{ item["expiry"] }}
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        QR Code
+                    </div>
+
+                    <div class="value">
+                        {{ item["qr"] }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>📭 No Scan History</h2>
+
+            <p>
+                Your scans from the last 2 days
+                will appear here.
+            </p>
+
+            <br>
+
+            <a href="/" class="back">
+                🔍 Scan a Package
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<footer>
+
+    <strong>Food Label Compliance Scanner</strong>
+
+    <br>
+
+    OCR • QR • Compliance • PDF Reports
+
+</footer>
+
+</body>
+</html>

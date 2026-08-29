@@ -1,0 +1,8 @@
+Flask
+Pillow
+pytesseract
+opencv-python
+werkzeug
+reportlab
+numpy
+gunicorn

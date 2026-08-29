@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Compliance Scanner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #fdf2f8, #ecfeff);
+            color: #1f2937;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(
+                135deg,
+                #4f46e5,
+                #7c3aed,
+                #db2777
+            );
+
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* UPLOAD CARD */
+        .upload-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .upload-card h2 {
+            margin-top: 0;
+            color: #4f46e5;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 20px auto;
+            padding: 12px;
+            width: 100%;
+            max-width: 500px;
+            border: 2px dashed #8b5cf6;
+            border-radius: 12px;
+            background: #faf5ff;
+        }
+
+        .scan-button {
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed,
+                #db2777
+            );
+
+            box-shadow: 0 5px 15px rgba(124,58,237,0.3);
+        }
+
+        .scan-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .history-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            background: #0f766e;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* SCORE */
+        .score-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .score {
+            font-size: 65px;
+            font-weight: bold;
+            color: #7c3aed;
+        }
+
+        .score-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* CHECK GRID */
+        .section-title {
+            text-align: center;
+            color: #4f46e5;
+            margin: 30px 0 20px;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .check-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+            border-left: 6px solid #8b5cf6;
+        }
+
+        .check-card.pass {
+            border-left-color: #16a34a;
+        }
+
+        .check-card.verify {
+            border-left-color: #f59e0b;
+        }
+
+        .check-card.fail {
+            border-left-color: #dc2626;
+        }
+
+        .check-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .pass-text {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .verify-text {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .fail-text {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .value {
+            margin-top: 8px;
+            color: #374151;
+        }
+
+        /* OCR */
+        .ocr-card {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .ocr-card pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* RECENT HISTORY */
+        .history-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-top: 25px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+        }
+
+        .history-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 40px;
+            padding: 25px;
+            text-align: center;
+            background: #111827;
+            color: white;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .score {
+                font-size: 50px;
+            }
+
+            .upload-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<div class="header">
+
+    <h1>🌈 Food Label Compliance Scanner</h1>
+
+    <p>
+        AI-powered OCR based package compliance checking
+    </p>
+
+</div>
+
+
+<div class="container">
+
+<!-- =====================================================
+     UPLOAD
+===================================================== -->
+
+<div class="upload-card">
+
+    <h2>📦 Scan Food Package</h2>
+
+    <p>
+        Upload a clear image of the food package label.
+    </p>
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="file"
+            name="package"
+            accept="image/*"
+            required
+        >
+
+        <button
+            type="submit"
+            class="scan-button"
+        >
+            🔍 Scan Package
+        </button>
+
+    </form>
+
+    <br>
+
+    <a
+        href="/history"
+        class="history-button"
+    >
+        🗂️ View 2-Day History
+    </a>
+
+</div>
+
+
+<!-- =====================================================
+     ERROR / OCR RESULT
+===================================================== -->
+
+{% if result %}
+
+<div class="ocr-card">
+
+    <h2>🔍 OCR Result</h2>
+
+    <pre>{{ result }}</pre>
+
+</div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     COMPLIANCE SCORE
+===================================================== -->
+
+{% if checks %}
+
+<div class="score-card">
+
+    <div class="score-title">
+        📊 Compliance Percentage
+    </div>
+
+    <div class="score">
+        {{ percentage }}%
+    </div>
+
+    <div>
+        <strong>{{ status }}</strong>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CHECK RESULTS
+===================================================== -->
+
+<h2 class="section-title">
+    📋 Compliance Details
+</h2>
+
+<div class="check-grid">
+
+{% for name, check in checks.items() %}
+
+    {% if check.status == "PASS" %}
+
+        <div class="check-card pass">
+
+    {% elif check.status == "FAIL" %}
+
+        <div class="check-card fail">
+
+    {% else %}
+
+        <div class="check-card verify">
+
+    {% endif %}
+
+
+        <div class="check-name">
+
+            {% if name == "MRP" %}
+                💰
+            {% elif name == "Net Quantity" %}
+                ⚖️
+            {% elif name == "FSSAI" %}
+                🏷️
+            {% elif name == "Ingredients" %}
+                🥕
+            {% elif name == "Manufacturer" %}
+                🏭
+            {% elif name == "Nutrition" %}
+                🥗
+            {% elif name == "Expiry Date" %}
+                📅
+            {% elif name == "QR Code" %}
+                📱
+            {% else %}
+                📌
+            {% endif %}
+
+            {{ name }}
+
+        </div>
+
+
+        {% if check.status == "PASS" %}
+
+            <div class="pass-text">
+                ✅ PASS
+            </div>
+
+        {% elif check.status == "FAIL" %}
+
+            <div class="fail-text">
+                ❌ FAIL
+            </div>
+
+        {% else %}
+
+            <div class="verify-text">
+                ⚠️ NEEDS VERIFICATION
+            </div>
+
+        {% endif %}
+
+
+        <div class="value">
+            <strong>Value:</strong>
+            {{ check.value }}
+        </div>
+
+
+        <div class="value">
+            {{ check.message }}
+        </div>
+
+
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     RECENT UPLOADS
+===================================================== -->
+
+<h2 class="section-title">
+    📁 Recent Uploads
+</h2>
+
+<div class="history-card">
+
+{% if history %}
+
+    {% for item in history %}
+
+        <div class="history-item">
+
+            <strong>
+                📷 {{ item["filename"] }}
+            </strong>
+
+            <br>
+
+            🕒 {{ item["upload_time"] }}
+
+            <br>
+
+            📊
+            <strong>
+                {{ item["percentage"] }}%
+            </strong>
+
+            —
+            {{ item["status"] }}
+
+        </div>
+
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:20px;">
+
+        <a
+            href="/history"
+            class="history-button"
+        >
+            View Full 2-Day History →
+        </a>
+
+    </div>
+
+{% else %}
+
+    <p style="text-align:center;">
+        📭 No uploads yet.
+    </p>
+
+{% endif %}
+
+</div>
+
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <strong>
+        Food Compliance Scanner
+    </strong>
+
+    <br>
+
+    OCR • QR • Food Label Verification
+
+</footer>
+
+</body>
+</html>
